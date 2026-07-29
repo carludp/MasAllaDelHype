@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#0d0b12; }
+  a { color:#c96bf2; }
+  a:hover { color:#f0b429; }
+</style>
+</helmet>
+
+<div style="background:#0d0b12; width:100%; position:relative; overflow:hidden; font-family:'Poppins',sans-serif; color:#f4f0f8;">
+  <div style="position:absolute; top:-220px; right:-220px; width:640px; height:640px; background:radial-gradient(circle, rgba(201,107,242,0.35), transparent 70%); filter:blur(70px); pointer-events:none;"></div>
+  <div style="position:absolute; bottom:-220px; left:-220px; width:640px; height:640px; background:radial-gradient(circle, rgba(240,180,41,0.18), transparent 70%); filter:blur(70px); pointer-events:none;"></div>
+
+  <div style="max-width:1080px; margin:0 auto; padding:clamp(32px,7vw,72px) clamp(20px,5vw,56px) clamp(56px,8vw,96px); position:relative; z-index:1;">
+
+    <!-- HEADER -->
+    <div style="font-size:13px; letter-spacing:3px; color:#b3a9c2; text-transform:uppercase; font-weight:600; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+      <span style="width:16px; height:2px; background:#f0b429; display:inline-block;"></span>GUÍA DE REFERENCIA RÁPIDA
+    </div>
+    <h1 style="font-family:'Archivo Black',sans-serif; font-size:clamp(34px,6.5vw,58px); line-height:1.15; text-transform:uppercase; margin:0 0 22px; letter-spacing:-0.5px;">MÁS ALLÁ DEL HYPE:<br/><span style="color:#c96bf2;">IA CON PROPÓSITO</span></h1>
+    <p style="font-size:clamp(16px,2vw,19px); color:#b3a9c2; line-height:1.65; max-width:640px; margin:0 0 32px;">Resumen de principios, marcos y ejemplos para diseñar productos de IA centrados en las personas.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; font-size:15px; color:#b3a9c2; margin-bottom:40px;">
+      <span style="color:#f4f0f8; font-weight:600;">Carla Del Pup Camacho</span>
+      <a href="mailto:carla.delpup@gmail.com" style="color:#c96bf2; text-decoration:none; font-weight:500;">carla.delpup@gmail.com</a>
+      <a href="https://www.linkedin.com/in/carladelpup" style="color:#c96bf2; text-decoration:none; font-weight:500;">LinkedIn: Carla Del Pup</a>
+    </div>
+    <div style="height:2px; background:linear-gradient(90deg, transparent, #c96bf2, transparent); margin-bottom:clamp(48px,8vw,88px);"></div>
+
+    <!-- 3 PRINCIPIOS -->
+    <div style="margin-bottom:clamp(48px,8vw,88px);">
+      <div style="font-size:13px; letter-spacing:2px; color:#f0b429; text-transform:uppercase; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+        <span style="width:14px; height:2px; background:#f0b429; display:inline-block;"></span>3 PRINCIPIOS GUÍA
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;">
+        <sc-for list="{{ principios }}" as="p" hint-placeholder-count="3">
+          <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:28px 24px;">
+            <div style="font-family:'Archivo Black',sans-serif; font-size:38px; color:rgba(201,107,242,0.45); margin-bottom:12px;">{{ p.num }}</div>
+            <div style="font-size:16px; text-transform:uppercase; font-weight:700; line-height:1.45; letter-spacing:0.3px;">{{ p.text }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- BRUJULA -->
+    <div style="margin-bottom:clamp(48px,8vw,88px);">
+      <div style="font-size:13px; letter-spacing:2px; color:#f0b429; text-transform:uppercase; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+        <span style="width:14px; height:2px; background:#f0b429; display:inline-block;"></span>BRÚJULA PRÁCTICA
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <sc-for list="{{ brujula }}" as="b" hint-placeholder-count="3">
+          <div style="border-left:3px solid #c96bf2; background:rgba(255,255,255,0.03); border-radius:8px; padding:22px 26px;">
+            <div style="font-weight:700; font-size:16px; margin-bottom:6px; color:#f4f0f8;">{{ b.num }} {{ b.title }}</div>
+            <div style="font-size:15px; color:#b3a9c2; line-height:1.55;">{{ b.desc }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- USER NEED STATEMENT -->
+    <div style="margin-bottom:clamp(48px,8vw,88px);">
+      <div style="font-size:13px; letter-spacing:2px; color:#f0b429; text-transform:uppercase; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+        <span style="width:14px; height:2px; background:#f0b429; display:inline-block;"></span>USER NEED STATEMENT
+      </div>
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(201,107,242,0.3); border-radius:12px; padding:clamp(24px,4vw,36px); font-size:clamp(17px,2.2vw,20px); line-height:1.75;">
+        Nuestros usuarios necesitan ayuda con <span style="color:#c96bf2; font-weight:700;">[necesidad]</span>, para que puedan <span style="color:#c96bf2; font-weight:700;">[resultado/beneficio]</span>, mientras <span style="color:#c96bf2; font-weight:700;">[trade-off / no-negociable]</span>.
+      </div>
+    </div>
+
+    <!-- CUANDO SI / CUANDO NO -->
+    <div style="margin-bottom:clamp(48px,8vw,88px);">
+      <div style="font-size:13px; letter-spacing:2px; color:#f0b429; text-transform:uppercase; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+        <span style="width:14px; height:2px; background:#f0b429; display:inline-block;"></span>CUÁNDO SÍ / CUÁNDO NO USAR IA
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;">
+        <div style="background:rgba(52,211,153,0.06); border:1px solid rgba(52,211,153,0.3); border-radius:12px; padding:26px;">
+          <div style="color:#34d399; font-weight:700; text-transform:uppercase; font-size:14px; letter-spacing:1px; margin-bottom:16px;">Más apta</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ masApta }}" as="item" hint-placeholder-count="4">
+              <div style="font-size:15px; color:#f4f0f8; line-height:1.5; display:flex; gap:10px;"><span style="color:#34d399;">—</span>{{ item }}</div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:rgba(248,113,113,0.06); border:1px solid rgba(248,113,113,0.3); border-radius:12px; padding:26px;">
+          <div style="color:#f87171; font-weight:700; text-transform:uppercase; font-size:14px; letter-spacing:1px; margin-bottom:16px;">Menos apta</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ menosApta }}" as="item" hint-placeholder-count="4">
+              <div style="font-size:15px; color:#f4f0f8; line-height:1.5; display:flex; gap:10px;"><span style="color:#f87171;">—</span>{{ item }}</div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EJEMPLOS CITADOS -->
+    <div style="margin-bottom:clamp(48px,8vw,88px);">
+      <div style="font-size:13px; letter-spacing:2px; color:#f0b429; text-transform:uppercase; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+        <span style="width:14px; height:2px; background:#f0b429; display:inline-block;"></span>EJEMPLOS CITADOS
+      </div>
+      <div>
+        <sc-for list="{{ ejemplos }}" as="e" hint-placeholder-count="5">
+          <div style="padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:15px; line-height:1.55;">
+            <span style="color:#c96bf2; font-weight:700;">{{ e.name }}</span> <span style="color:#b3a9c2;">— {{ e.desc }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- PALANCAS -->
+    <div style="margin-bottom:clamp(48px,8vw,88px);">
+      <div style="font-size:13px; letter-spacing:2px; color:#f0b429; text-transform:uppercase; font-weight:700; margin-bottom:24px; display:flex; align-items:center; gap:8px;">
+        <span style="width:14px; height:2px; background:#f0b429; display:inline-block;"></span>10 PALANCAS DE CONFIANZA
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <sc-for list="{{ palancas }}" as="c" hint-placeholder-count="10">
+          <div style="padding:10px 20px; border-radius:999px; border:1.5px solid {{ c.color }}; font-size:14px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px;">{{ c.label }}</div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- BLOQUE FINAL -->
+    <div style="border:1px solid rgba(201,107,242,0.4); border-radius:12px; padding:clamp(24px,4vw,36px); background:rgba(201,107,242,0.04); display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:32px; margin-bottom:clamp(40px,6vw,64px);">
+      <div>
+        <div style="font-size:12px; letter-spacing:2px; color:#c96bf2; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Marco de referencia</div>
+        <div style="font-size:15px; line-height:1.55; color:#f4f0f8; margin-bottom:8px;">The People + AI Guidebook — Google PAIR</div>
+        <a href="https://pair.withgoogle.com/guidebook" style="color:#c96bf2; font-size:14px; text-decoration:none; font-weight:600;">pair.withgoogle.com/guidebook →</a>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:2px; color:#c96bf2; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Enfoque</div>
+        <div style="font-size:15px; line-height:1.55; color:#f4f0f8;">HCAI — Human-Centered AI: personas primero, problemas relevantes, confianza diseñada con intención.</div>
+      </div>
+      <div>
+        <div style="font-size:12px; letter-spacing:2px; color:#c96bf2; text-transform:uppercase; font-weight:700; margin-bottom:12px;">Contacto</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <a href="mailto:carla.delpup@gmail.com" style="color:#c96bf2; font-size:15px; text-decoration:none; font-weight:600;">carla.delpup@gmail.com</a>
+          <a href="https://www.linkedin.com/in/carladelpup" style="color:#c96bf2; font-size:15px; text-decoration:none; font-weight:600;">LinkedIn: Carla Del Pup</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:28px; border-top:1px solid rgba(255,255,255,0.08); font-size:14px; color:#b3a9c2;">
+      <span>Más allá del hype — IA con propósito</span>
+      <span>Carla Del Pup Camacho</span>
+    </div>
+
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      principios: [
+        { num: '01', text: 'No empieces por los datos, comenzá por las personas' },
+        { num: '02', text: 'No todo problema es un problema de IA' },
+        { num: '03', text: 'Confiar no es automático, la confianza se diseña' }
+      ],
+      brujula: [
+        { num: '01', title: 'Personas', desc: '¿Quiénes son? ¿Qué problema tienen? ¿Qué tipo de ayuda necesitan?' },
+        { num: '02', title: 'AI or AI-not', desc: 'Si aplica, ¿cómo puede la tecnología resolverlo mejor?' },
+        { num: '03', title: 'Confianza', desc: '¿Confiarán las personas en la solución? Seguridad, ética y confianza.' }
+      ],
+      masApta: [
+        'Personalizar experiencias',
+        'Reconocer patrones',
+        'Encontrar anomalías',
+        'Proponer variantes'
+      ],
+      menosApta: [
+        'Errores de riesgo alto',
+        'Explicaciones complejas',
+        'Tareas que se disfrutan',
+        'Resultados idénticos'
+      ],
+      ejemplos: [
+        { name: 'Airbnb / Notion', desc: 'User Need Statement: articular cómo las personas entienden/viven el problema.' },
+        { name: 'Spotify / Netflix', desc: 'Personalización y recomendación.' },
+        { name: 'Google Maps', desc: 'Palancas de Confianza: Transparencia + Explicabilidad.' },
+        { name: 'Gemini', desc: 'Palancas de Confianza: Veracidad + Autenticidad.' },
+        { name: 'Tesla Autopilot', desc: 'Caso de excesiva confianza. Automatizar ≠ Asistir (supervisión humana).' }
+      ],
+      palancas: ['Competencia','Veracidad','Fiabilidad','Consistencia','Expresividad','Integridad','Explicabilidad','Benevolencia','Autenticidad','Transparencia']
+        .map((label) => ({ label, color: '#c96bf2' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
